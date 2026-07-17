@@ -49,3 +49,34 @@ scripts/              Idempotent installation and validation scripts
 templates/            Templates copied into projects and system services
 examples/             Example configurations
 
+```
+
+## Quick start
+
+```bash
+git clone <repo-url> ai-native-workflow-kit
+cd ai-native-workflow-kit
+ansible-galaxy collection install -r requirements.yml
+cp inventory/hosts.yml inventory/hosts.local.yml
+# редактируем inventory/hosts.local.yml под свой сервер
+ansible-playbook -i inventory/hosts.local.yml playbooks/provision-server.yml --check
+```
+
+## Добавить новый проект
+
+1. Скопировать `configs/projects/_template.env` → `configs/projects/<name>.env`.
+2. Заполнить параметры проекта.
+3. Положить секреты в `secrets/<name>/` через `ansible-vault encrypt`.
+4. Запустить audit: `scripts/audit-project.sh <name>`.
+5. Применить: `scripts/deploy-project.sh <name>`.
+
+Подробности — в `docs/adding-a-project.md`.
+
+## Документация
+
+- `docs/architecture.md` — как устроен kit целиком.
+- `docs/isolation-model.md` — модель изоляции проектов.
+- `docs/secrets.md` — работа с ansible-vault.
+- `docs/operations.md` — runbook.
+- `docs/adding-a-project.md` — пошаговое добавление проекта.
+- `prompts/` — готовые сценарии для Claude Code.
