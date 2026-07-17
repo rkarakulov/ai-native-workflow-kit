@@ -1,0 +1,39 @@
+---
+- name: Create per-project subdirectories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0750"
+  loop:
+    - "{{ project_repo_dir }}"
+    - "{{ project_ai_dir }}"
+    - "{{ project_ai_dir }}/prompts"
+    - "{{ project_ai_dir }}/worktrees"
+    - "{{ project_ai_dir }}/reports"
+    - "{{ project_ai_dir }}/logs"
+    - "{{ project_ai_dir }}/state"
+    - "{{ project_secrets_dir }}"
+    - "{{ project_scripts_dir }}"
+
+- name: Ensure stricter perms on secrets dir
+  ansible.builtin.file:
+    path: "{{ project_secrets_dir }}"
+    mode: "0700"
+
+- name: Deploy project CLAUDE.md
+  ansible.builtin.template:
+    src: CLAUDE.md.j2
+    dest: "{{ project_home }}/CLAUDE.md"
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0644"
+
+- name: Copy claude-launcher script
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../templates/project/scripts/claude-launcher.sh"
+    dest: "{{ project_scripts_dir }}/claude-launcher.sh"
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0755"

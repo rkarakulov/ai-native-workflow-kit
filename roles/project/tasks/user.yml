@@ -1,0 +1,22 @@
+---
+- name: Ensure project group exists
+  ansible.builtin.group:
+    name: "{{ project_linux_user }}"
+    state: present
+
+- name: Ensure project user exists
+  ansible.builtin.user:
+    name: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    home: "{{ project_home }}"
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+- name: Ensure HOME permissions
+  ansible.builtin.file:
+    path: "{{ project_home }}"
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0750"
+    state: directory
