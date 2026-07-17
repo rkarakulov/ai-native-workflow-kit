@@ -1,0 +1,8 @@
+---
+- name: Deploy telegram env file
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ project_secrets_dir }}/telegram.env"
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0600"

@@ -1,0 +1,15 @@
+---
+- name: Template Claude launcher systemd unit
+  ansible.builtin.template:
+    src: systemd-claude-launcher.service.j2
+    dest: "/etc/systemd/system/claude-launcher-{{ project_name }}.service"
+    mode: "0644"
+  notify: Reload systemd
+
+- name: Template CAO systemd unit
+  ansible.builtin.template:
+    src: systemd-cao.service.j2
+    dest: "/etc/systemd/system/cao-{{ project_name }}.service"
+    mode: "0644"
+  when: project_cao_enabled
+  notify: Reload systemd
