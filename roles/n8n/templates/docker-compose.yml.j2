@@ -1,0 +1,16 @@
+---
+services:
+  n8n:
+    image: {{ n8n_image }}
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:{{ n8n_port }}:5678"
+    environment:
+      - N8N_HOST={{ n8n_host }}
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=https://{{ n8n_host }}/
+      - GENERIC_TIMEZONE={{ timezone | default('UTC') }}
+    volumes:
+      - ./data:/home/node/.n8n
+    # TODO: DB backend (postgres) for production, encryption key

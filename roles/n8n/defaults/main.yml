@@ -1,0 +1,5 @@
+---
+n8n_root: /srv/n8n
+n8n_image: n8nio/n8n:latest
+n8n_port: 5678
+n8n_host: "n8n.{{ base_domain | default('example.com') }}"
