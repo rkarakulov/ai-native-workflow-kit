@@ -1,0 +1,6 @@
+---
+# Derived paths. Not overridable.
+project_repo_dir: "{{ project_home }}/repo"
+project_ai_dir: "{{ project_home }}/.ai"
+project_secrets_dir: "{{ project_home }}/secrets"
+project_scripts_dir: "{{ project_home }}/scripts"

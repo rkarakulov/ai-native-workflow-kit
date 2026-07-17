@@ -1,0 +1,39 @@
+---
+- name: Assert required project vars are set
+  ansible.builtin.assert:
+    that:
+      - project_name | length > 0
+      - project_linux_user | length > 0
+      - project_home | length > 0
+    fail_msg: "PROJECT_NAME / PROJECT_LINUX_USER / PROJECT_HOME must be non-empty"
+
+- name: Create linux user
+  ansible.builtin.include_tasks: user.yml
+
+- name: Create directory tree
+  ansible.builtin.include_tasks: directories.yml
+
+- name: Deploy secrets
+  ansible.builtin.include_tasks: secrets.yml
+
+- name: Sync git repository
+  ansible.builtin.include_tasks: repo.yml
+
+- name: Install CAO profile
+  ansible.builtin.include_tasks: cao_profile.yml
+  when: project_cao_enabled
+
+- name: Import n8n workflows
+  ansible.builtin.include_tasks: n8n_workflows.yml
+  when: project_n8n_workflows_dir | length > 0
+
+- name: Configure nginx site
+  ansible.builtin.include_tasks: nginx_site.yml
+  when: project_nginx_upstream_port | length > 0
+
+- name: Install systemd units
+  ansible.builtin.include_tasks: systemd_units.yml
+
+- name: Configure telegram integration
+  ansible.builtin.include_tasks: telegram.yml
+  when: project_telegram_enabled
