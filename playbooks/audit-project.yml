@@ -1,0 +1,25 @@
+---
+# Dry-run check for a project. Use with --check --diff.
+# Makes no changes on the server.
+- name: "Audit project: {{ project | mandatory }}"
+  hosts: workflow_servers
+  become: true
+  gather_facts: true
+  check_mode: true
+
+  pre_tasks:
+    - name: Assert project name is provided
+      ansible.builtin.assert:
+        that:
+          - project is defined
+          - project | length > 0
+        fail_msg: "Pass -e project=<name>"
+
+    - name: Load project config
+      ansible.builtin.include_vars:
+        file: "../configs/projects/{{ project }}.env"
+        name: project_config
+
+  roles:
+    - role: project
+      tags: [project]

@@ -1,0 +1,29 @@
+---
+- name: "Rollback project: {{ project | mandatory }}"
+  hosts: workflow_servers
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Assert project name is provided
+      ansible.builtin.assert:
+        that:
+          - project is defined
+          - project | length > 0
+        fail_msg: "Pass -e project=<name>"
+
+    - name: Assert rollback_ref is provided
+      ansible.builtin.assert:
+        that:
+          - rollback_ref is defined
+        fail_msg: "Pass -e rollback_ref=<git-ref>"
+
+    - name: Load project config
+      ansible.builtin.include_vars:
+        file: "../configs/projects/{{ project }}.env"
+        name: project_config
+
+  tasks:
+    - name: Rollback stub
+      ansible.builtin.debug:
+        msg: "TODO: implement rollback to {{ rollback_ref }} for {{ project }}"
