@@ -1,0 +1,31 @@
+---
+- name: Install nginx + certbot
+  ansible.builtin.apt:
+    name: "{{ nginx_packages }}"
+    state: present
+
+- name: Ensure sites-available exists
+  ansible.builtin.file:
+    path: "{{ nginx_sites_available }}"
+    state: directory
+    mode: "0755"
+
+- name: Ensure sites-enabled exists
+  ansible.builtin.file:
+    path: "{{ nginx_sites_enabled }}"
+    state: directory
+    mode: "0755"
+
+- name: Remove default site
+  ansible.builtin.file:
+    path: "{{ nginx_sites_enabled }}/default"
+    state: absent
+  notify: Reload nginx
+
+- name: Ensure nginx service enabled and running
+  ansible.builtin.service:
+    name: nginx
+    enabled: true
+    state: started
+
+# TODO: ufw rule for 80/443, base nginx.conf tuning
