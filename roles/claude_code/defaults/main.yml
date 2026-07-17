@@ -1,0 +1,3 @@
+---
+claude_code_node_version: "{{ node_version | default('20') }}"
+claude_code_npm_package: "@anthropic-ai/claude-code"
