@@ -1,0 +1,14 @@
+[Unit]
+Description=Claude Code launcher for <PROJECT>
+After=network-online.target
+
+[Service]
+Type=simple
+User=<PROJECT_USER>
+Group=<PROJECT_USER>
+WorkingDirectory=/srv/<PROJECT>/repo
+ExecStart=/srv/<PROJECT>/scripts/claude-launcher.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

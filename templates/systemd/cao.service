@@ -1,0 +1,15 @@
+[Unit]
+Description=CAO server for <PROJECT>
+After=network-online.target
+
+[Service]
+Type=simple
+User=<PROJECT_USER>
+Group=<PROJECT_USER>
+WorkingDirectory=/srv/<PROJECT>
+Environment=HOME=/srv/<PROJECT>
+ExecStart=/usr/local/bin/cao-server
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
