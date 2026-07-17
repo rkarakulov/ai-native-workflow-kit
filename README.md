@@ -42,13 +42,19 @@ Each project receives its own:
 ## Repository layout
 
 ```text
-configs/projects/     Project deployment configuration
-docs/                 Architecture and operating documentation
+ansible.cfg           Ansible config
+requirements.yml      Ansible collections
+inventory/            Inventory + group_vars
+playbooks/            site/provision/deploy/audit/rollback playbooks
+roles/                Ansible roles (common, docker, nginx, claude_code,
+                      cao, aionui, n8n, project)
+configs/projects/     Project deployment .env files
+secrets/              ansible-vault encrypted secrets (per project)
 prompts/              Prompts for Claude Code
-scripts/              Idempotent installation and validation scripts
-templates/            Templates copied into projects and system services
+templates/            Raw templates for CAO, n8n, nginx, systemd, project
+scripts/              Bash wrappers (audit/deploy/rollback/bootstrap) + lib
+docs/                 Architecture and operating documentation
 examples/             Example configurations
-
 ```
 
 ## Quick start
