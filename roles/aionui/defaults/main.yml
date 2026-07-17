@@ -1,0 +1,4 @@
+---
+aionui_root: /srv/aionui
+aionui_image: ghcr.io/office-sec/aionui:latest  # TODO: confirm upstream image
+aionui_port: 8080

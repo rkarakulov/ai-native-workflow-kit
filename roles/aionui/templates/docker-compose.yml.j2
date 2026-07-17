@@ -1,0 +1,11 @@
+---
+services:
+  aionui:
+    image: {{ aionui_image }}
+    container_name: aionui
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:{{ aionui_port }}:8080"
+    volumes:
+      - ./data:/data
+    # TODO: env / secrets for real integration
