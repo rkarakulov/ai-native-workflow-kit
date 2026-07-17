@@ -1,0 +1,10 @@
+---
+- name: Clone / update project repo
+  ansible.builtin.git:
+    repo: "{{ project_repo_url }}"
+    dest: "{{ project_repo_dir }}"
+    version: "{{ project_repo_branch }}"
+    accept_hostkey: true
+    key_file: "{{ (project_secrets_dir + '/' + (project_repo_deploy_key_path | basename)) if project_repo_deploy_key_path | length > 0 else omit }}"
+  become_user: "{{ project_linux_user }}"
+  become: true

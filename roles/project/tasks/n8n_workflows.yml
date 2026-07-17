@@ -1,0 +1,8 @@
+---
+# TODO: implement workflow import from {{ playbook_dir }}/../{{ project_n8n_workflows_dir }}
+# to shared n8n. Options:
+#   - via REST API (curl + token)
+#   - via n8n CLI inside container (docker exec)
+- name: Placeholder for n8n workflow import
+  ansible.builtin.debug:
+    msg: "TODO: import workflows from {{ project_n8n_workflows_dir }} for {{ project_name }}"

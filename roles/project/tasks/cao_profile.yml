@@ -1,0 +1,16 @@
+---
+- name: Ensure ~/.cao/profiles/ exists
+  ansible.builtin.file:
+    path: "{{ project_home }}/.cao/profiles"
+    state: directory
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0700"
+
+- name: Deploy CAO profile
+  ansible.builtin.template:
+    src: cao-profile.md.j2
+    dest: "{{ project_home }}/.cao/profiles/{{ project_cao_profile }}.md"
+    owner: "{{ project_linux_user }}"
+    group: "{{ project_linux_user }}"
+    mode: "0600"
