@@ -1,0 +1,10 @@
+---
+# Пример inventory для одного сервера.
+all:
+  children:
+    workflow_servers:
+      hosts:
+        wf-prod-1:
+          ansible_host: 203.0.113.10
+          ansible_user: ubuntu
+          ansible_port: 22
