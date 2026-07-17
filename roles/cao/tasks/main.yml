@@ -1,0 +1,23 @@
+---
+- name: Install CAO apt deps
+  ansible.builtin.apt:
+    name: "{{ cao_apt_packages }}"
+    state: present
+
+- name: Install uv (systemwide)
+  ansible.builtin.shell: |
+    set -euo pipefail
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+  args:
+    creates: /usr/local/bin/uv
+
+- name: Install CAO via uv tool
+  ansible.builtin.command:
+    cmd: uv tool install --force git+https://github.com/awslabs/cli-agent-orchestrator.git@{{ cao_git_ref }}
+  environment:
+    UV_TOOL_BIN_DIR: /usr/local/bin
+  register: cao_install
+  changed_when: "'installed' in cao_install.stdout or 'updated' in cao_install.stdout"
+
+# TODO: systemd unit for cao-server as shared service if we decide to keep one process
+# TODO: firewall — 9889 only on localhost

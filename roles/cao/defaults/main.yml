@@ -1,0 +1,8 @@
+---
+cao_git_ref: "{{ cao_git_ref | default('main') }}"
+cao_python_version: "{{ python_version | default('3.12') }}"
+cao_system_user: root  # system-wide install; per-project profiles live in project user HOME
+cao_apt_packages:
+  - "python{{ cao_python_version }}"
+  - "python{{ cao_python_version }}-venv"
+  - tmux
