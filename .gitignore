@@ -4,12 +4,11 @@ secrets/**/*.key
 secrets/**/*.pem
 !secrets/.gitkeep
 
-# Env files — blanket ignore, но per-project config .env МОЖНО коммитить
-# (они не должны содержать секретов — только vault-ключи; см. docs/secrets.md).
+# Env files — blanket ignore for .env files.
+# configs/projects/*.yml — no exception needed, .yml is not blanket-ignored.
 .env
 .env.local
 *.env.local
-!configs/projects/*.env
 
 # Claude Code local settings (per-user)
 .claude/settings.local.json

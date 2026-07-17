@@ -1,0 +1,30 @@
+---
+# Project deployment config template.
+# Copy to configs/projects/<project-name>.yml and fill in.
+# No secret values here — only references to vault keys.
+
+# --- Identity ---
+PROJECT_NAME:              # kebab-case, unique per server
+PROJECT_LINUX_USER:        # <= 32 chars, no special chars
+PROJECT_HOME:              # usually /srv/<PROJECT_NAME>
+PROJECT_DOMAIN:            # <project>.<base_domain>
+
+# --- Repository ---
+REPO_URL:                  # git@... or https://...
+REPO_BRANCH: main
+REPO_DEPLOY_KEY_PATH:      # relative path under secrets/<name>/
+
+# --- CAO (CLI Agent Orchestrator) ---
+CAO_ENABLED: true
+CAO_PROFILE: supervisor    # profile name from templates/cao/profiles/
+
+# --- n8n ---
+N8N_WORKFLOWS_DIR:         # relative path under templates/n8n/
+
+# --- Telegram (optional) ---
+TELEGRAM_ENABLED: false
+TELEGRAM_BOT_TOKEN_VAULT_KEY:  # key from secrets/<name>/vault.yml
+TELEGRAM_CHAT_ID:
+
+# --- Networking ---
+NGINX_UPSTREAM_PORT:       # port where nginx proxies traffic

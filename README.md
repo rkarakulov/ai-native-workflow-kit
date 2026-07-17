@@ -48,7 +48,7 @@ inventory/            Inventory + group_vars
 playbooks/            site/provision/deploy/audit/rollback playbooks
 roles/                Ansible roles (common, docker, nginx, claude_code,
                       cao, aionui, n8n, project)
-configs/projects/     Project deployment .env files
+configs/projects/     Project deployment .yml configs
 secrets/              ansible-vault encrypted secrets (per project)
 prompts/              Prompts for Claude Code
 templates/            Raw templates for CAO, n8n, nginx, systemd, project
@@ -70,7 +70,7 @@ ansible-playbook -i inventory/hosts.local.yml playbooks/provision-server.yml --c
 
 ## Добавить новый проект
 
-1. Скопировать `configs/projects/_template.env` → `configs/projects/<name>.env`.
+1. Скопировать `configs/projects/_template.yml` → `configs/projects/<name>.yml`.
 2. Заполнить параметры проекта.
 3. Положить секреты в `secrets/<name>/` через `ansible-vault encrypt`.
 4. Запустить audit: `scripts/audit-project.sh <name>`.

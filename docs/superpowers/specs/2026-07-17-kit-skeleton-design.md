@@ -87,8 +87,8 @@ ai-native-workflow-kit/
 │       └── handlers/main.yml
 │
 ├── configs/projects/
-│   ├── _template.env
-│   └── example.env
+│   ├── _template.yml
+│   └── example.yml
 │
 ├── secrets/                           # ansible-vault файлы, per-project
 │   └── .gitkeep                       # в скелете пусто, инструкция в docs/secrets.md
@@ -130,32 +130,37 @@ ai-native-workflow-kit/
     └── inventory-single-host.yml
 ```
 
-## 5. Контракт `configs/projects/<project>.env`
+## 5. Контракт `configs/projects/<project>.yml`
+
+> **2026-07-17 fix:** формат переключён с `.env` (shell KEY=VALUE) на `.yml`
+> (YAML dict) для совместимости с `ansible.builtin.include_vars`, который
+> требует YAML/JSON-формат. Имена ключей не изменились.
 
 Единственный вход для деплоя одного проекта. Playbook `deploy-project.yml`
 читает файл через `include_vars` и маппит в переменные роли `project`.
 
-```env
-PROJECT_NAME=webtrader-prod
-PROJECT_LINUX_USER=wt-prod
-PROJECT_HOME=/srv/webtrader-prod
-PROJECT_DOMAIN=wt-prod.example.com
+```yaml
+---
+PROJECT_NAME: webtrader-prod
+PROJECT_LINUX_USER: wt-prod
+PROJECT_HOME: /srv/webtrader-prod
+PROJECT_DOMAIN: wt-prod.example.com
 
-REPO_URL=git@gitlab.com:org/webtrader.git
-REPO_BRANCH=main
-REPO_DEPLOY_KEY_PATH=secrets/webtrader-prod/deploy.key
+REPO_URL: git@gitlab.com:org/webtrader.git
+REPO_BRANCH: main
+REPO_DEPLOY_KEY_PATH: secrets/webtrader-prod/deploy.key
 
-CAO_PROFILE=supervisor
-CAO_ENABLED=true
+CAO_PROFILE: supervisor
+CAO_ENABLED: true
 
-N8N_WORKFLOWS_DIR=templates/n8n/webtrader
-TELEGRAM_BOT_TOKEN_VAULT_KEY=telegram_bot_token
-TELEGRAM_CHAT_ID=-100xxxxxxxxxx
+N8N_WORKFLOWS_DIR: templates/n8n/webtrader
+TELEGRAM_BOT_TOKEN_VAULT_KEY: telegram_bot_token
+TELEGRAM_CHAT_ID: -100xxxxxxxxxx
 
-NGINX_UPSTREAM_PORT=8081
+NGINX_UPSTREAM_PORT: 8081
 ```
 
-Секреты (`TELEGRAM_BOT_TOKEN`, deploy key) в `.env` не лежат — только их
+Секреты (`TELEGRAM_BOT_TOKEN`, deploy key) в `.yml` не лежат — только их
 ключи из vault. Разрешение — в role `project/tasks/secrets.yml`.
 
 ## 6. Двухфазный запуск: audit → apply
@@ -172,7 +177,7 @@ NGINX_UPSTREAM_PORT=8081
 
 **В git:**
 - Playbooks, roles, templates, prompts, docs.
-- `configs/projects/_template.env`, `configs/projects/*.env` (без секретов).
+- `configs/projects/_template.yml`, `configs/projects/*.yml` (без секретов).
 - Зашифрованные ansible-vault файлы в `secrets/` (создаются на этапе
   наполнения, в скелете — только `.gitkeep` + инструкция в `docs/secrets.md`).
 
@@ -192,8 +197,8 @@ NGINX_UPSTREAM_PORT=8081
 - Prompts — с описанием шагов, конкретные команды помечены `# TODO`.
 - README + `docs/*.md` — со скелетом разделов и одним параграфом
   описания на файл.
-- `configs/projects/_template.env` — полный, с комментариями.
-- `configs/projects/example.env` — рабочий пример на fake-проекте.
+- `configs/projects/_template.yml` — полный, с комментариями.
+- `configs/projects/example.yml` — рабочий пример на fake-проекте.
 
 **Критерий готовности скелета:**
 `git clone && ansible-playbook -i inventory/hosts.yml playbooks/site.yml --check`

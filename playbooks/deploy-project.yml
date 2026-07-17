@@ -14,14 +14,14 @@
 
     - name: Load project config
       ansible.builtin.include_vars:
-        file: "../configs/projects/{{ project }}.env"
+        file: "../configs/projects/{{ project }}.yml"
         name: project_config
 
     - name: Assert config parsed
       ansible.builtin.assert:
         that:
           - project_config.PROJECT_NAME == project
-        fail_msg: "PROJECT_NAME in .env ({{ project_config.PROJECT_NAME }}) != {{ project }}"
+        fail_msg: "PROJECT_NAME in .yml ({{ project_config.PROJECT_NAME }}) != {{ project }}"
 
   roles:
     - role: project

@@ -2,9 +2,9 @@
 
 1. Скопируй шаблон:
    ```bash
-   cp configs/projects/_template.env configs/projects/<name>.env
+   cp configs/projects/_template.yml configs/projects/<name>.yml
    ```
-2. Заполни `.env` — см. inline-комментарии.
+2. Заполни `.yml` — см. inline-комментарии.
 3. Создай vault:
    ```bash
    mkdir -p secrets/<name>

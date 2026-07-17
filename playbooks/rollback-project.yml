@@ -20,7 +20,7 @@
 
     - name: Load project config
       ansible.builtin.include_vars:
-        file: "../configs/projects/{{ project }}.env"
+        file: "../configs/projects/{{ project }}.yml"
         name: project_config
 
   tasks:

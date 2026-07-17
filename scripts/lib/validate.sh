@@ -14,7 +14,7 @@ validate_project_name() {
 
 validate_env_file_exists() {
     local project="$1"
-    local path="${KIT_ROOT}/configs/projects/${project}.env"
+    local path="${KIT_ROOT}/configs/projects/${project}.yml"
     [[ -f "$path" ]] || log_die "config not found: $path"
     echo "$path"
 }
