@@ -1,0 +1,16 @@
+---
+- name: Ensure apt cache is fresh
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ common_base_packages }}"
+    state: present
+
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ common_timezone }}"
+
+# TODO: ufw baseline rules, fail2ban, unattended-upgrades — see docs/operations.md

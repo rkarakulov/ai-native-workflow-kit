@@ -1,0 +1,14 @@
+---
+common_base_packages:
+  - curl
+  - git
+  - tmux
+  - jq
+  - unzip
+  - ca-certificates
+  - gnupg
+  - lsb-release
+  - ufw
+  - htop
+
+common_timezone: "{{ timezone | default('UTC') }}"
