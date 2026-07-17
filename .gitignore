@@ -1,0 +1,30 @@
+# Secrets
+.env
+*.env.local
+*.runtime.env
+*.secret
+*.key
+*.pem
+credentials/
+secrets/
+
+# Runtime files
+logs/
+state/
+tmp/
+output/
+reports/
+
+# macOS and IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Claude local data
+.claude/settings.local.json
+
+# Node/Python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
