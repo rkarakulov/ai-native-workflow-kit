@@ -1,0 +1,13 @@
+---
+# Общие переменные для всех хостов
+base_domain: example.com
+timezone: Europe/Moscow
+
+# Версии
+node_version: "20"
+python_version: "3.12"
+cao_git_ref: main
+
+# Пути
+projects_root: /srv
+shared_data_root: /var/lib/workflow-kit
