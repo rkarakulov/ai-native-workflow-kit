@@ -90,6 +90,9 @@ ai-native-workflow-kit/
 │   ├── _template.env
 │   └── example.env
 │
+├── secrets/                           # ansible-vault файлы, per-project
+│   └── .gitkeep                       # в скелете пусто, инструкция в docs/secrets.md
+│
 ├── prompts/
 │   ├── deploy-project.md
 │   ├── audit-project.md
