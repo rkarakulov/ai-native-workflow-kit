@@ -4,6 +4,16 @@ secrets/**/*.key
 secrets/**/*.pem
 !secrets/.gitkeep
 
+# Env files — blanket ignore, но per-project config .env МОЖНО коммитить
+# (они не должны содержать секретов — только vault-ключи; см. docs/secrets.md).
+.env
+.env.local
+*.env.local
+!configs/projects/*.env
+
+# Claude Code local settings (per-user)
+.claude/settings.local.json
+
 # Local ansible artefacts
 *.retry
 .ansible/
