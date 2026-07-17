@@ -1,0 +1,21 @@
+---
+- name: Provision shared server infrastructure
+  hosts: workflow_servers
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: common
+      tags: [common]
+    - role: docker
+      tags: [docker]
+    - role: nginx
+      tags: [nginx]
+    - role: claude_code
+      tags: [claude_code]
+    - role: cao
+      tags: [cao]
+    - role: aionui
+      tags: [aionui]
+    - role: n8n
+      tags: [n8n]

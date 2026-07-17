@@ -1,0 +1,8 @@
+---
+# Master playbook. Orchestrates provision-server, but does NOT touch project playbooks:
+# per-project deployment is a separate manual step with explicit project name.
+- name: Import provision-server
+  import_playbook: provision-server.yml
+
+# TODO: if a "catch-all" is needed, add a loop over configs/projects/*.env here,
+# but only after security review (see docs/isolation-model.md).
