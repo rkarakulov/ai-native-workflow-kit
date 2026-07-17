@@ -1,0 +1,17 @@
+[Unit]
+Description=CAO server for {{ project_name }}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ project_linux_user }}
+Group={{ project_linux_user }}
+WorkingDirectory={{ project_home }}
+Environment=HOME={{ project_home }}
+ExecStart=/usr/local/bin/cao-server
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

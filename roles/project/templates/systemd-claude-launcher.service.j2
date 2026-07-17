@@ -1,0 +1,17 @@
+[Unit]
+Description=Claude Code launcher for {{ project_name }}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ project_linux_user }}
+Group={{ project_linux_user }}
+WorkingDirectory={{ project_repo_dir }}
+EnvironmentFile=-{{ project_secrets_dir }}/telegram.env
+ExecStart={{ project_scripts_dir }}/claude-launcher.sh
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
